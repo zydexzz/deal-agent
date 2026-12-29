@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8">
 <title>Агент выгодных покупок</title>
-<meta name="claude:search" content="Страница на русском, которая объясняет, что такое ИИ-агент, на живом примере: поиск выгодных цен в магазинах Казахстана. Можно переключать три настоящих поиска и смотреть шаги агента, сравнение чата и агента, состав агента, найденный комплект с ценами и ограничения. Белый фон, чёрный текст, жёлтый акцент.">
+<meta name="claude:search" content="Страница на русском, которая объясняет, что такое ИИ-агент, на живом примере: поиск выгодных цен в магазинах Казахстана. Можно переключать три настоящих поиска и смотреть шаги агента, сравнение чата и агента, состав агента, кнопка скачивания, найденный комплект с ценами и ограничения. Белый фон, чёрный текст, жёлтый акцент.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap">
 <style>
@@ -50,6 +50,7 @@ ul{margin:0;padding-left:20px}li{margin-bottom:9px}ol li{margin:0}
 .ask li{background:light-dark(#f0f1ef,#1b2127);padding:13px 16px;border-radius:4px;font-weight:500}
 @media(max-width:860px){ol{grid-template-columns:1fr;border-top:0;border-left:4px solid var(--on);margin-left:9px}ol li{padding:0 0 18px 24px}ol li::before{left:-11px;top:4px}.parts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.two,.parts{grid-template-columns:minmax(0,1fr)}dl div{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 16px}dl dt{grid-column:1/-1}.head dt{display:none}.why{display:none}}
+.get{display:inline-block;background:#ffd84a;color:#101418;font-weight:800;padding:12px 22px;border-radius:4px;text-decoration:none}.get+ul{margin-bottom:14px}ul+.ask{margin-top:14px}
 </style></head><body>
 <header class="band hero"><div class="in">
 <h1>Агент, который ищет, где выгоднее купить</h1>
@@ -100,7 +101,8 @@ ul{margin:0;padding-left:20px}li{margin-bottom:9px}ol li{margin:0}
 
 <section class="band"><div class="in two">
 <div><h2>Как им пользоваться</h2>
-<p>Открыть папку агента в Claude Code и написать своими словами:</p>
+<p><a class="get" href="https://github.com/zydexzz/deal-agent/archive/refs/heads/main.zip">Скачать агента</a></p>
+<ul><li>Распакуйте архив.</li><li>В <a href="https://claude.com/download">приложении Claude</a> откройте вкладку Code и выберите папку <code>deal-agent-main</code>. Нужен свой аккаунт с доступом к Claude Code.</li><li>Напишите просьбу своими словами, агент спросит город:</li></ul>
 <ul class="ask"><li>Найди наушники для игр до 25 000 ₸</li><li>Перепроверь цены на монитор, подешевело?</li><li>Где дешевле стиральная машина на 7 кг?</li></ul></div>
 <div><h2>Чего он не делает</h2>
 <ul><li>Не покупает, не входит в аккаунты и не вводит личные данные. Решение и оплата за человеком.</li>
