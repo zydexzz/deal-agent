@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<title>Агент выгодных покупок</title>
+<meta name="claude:search" content="Страница на русском, которая объясняет, что такое ИИ-агент, на живом примере: поиск выгодных цен в магазинах Казахстана. Можно переключать три настоящих поиска и смотреть шаги агента, сравнение чата и агента, состав агента, найденный комплект с ценами и ограничения. Белый фон, чёрный текст, жёлтый акцент.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101418);--ink:light-dark(#101418,#f3f4f2);--mute:light-dark(#55606a,#a9b2ba);--line:light-dark(#d5d9dc,#343c44);--slab:#ffd84a;--on:#101418;--deep:light-dark(#101418,#1b2127);--ondeep:#f3f4f2}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(32px,5vw,68px) max(5vw,16px)}
+.in{max-width:1160px;margin:auto}
+h1{font-size:clamp(32px,5.4vw,52px);line-height:1.05;font-weight:800;letter-spacing:-.02em;margin:0 0 14px;max-width:17ch;text-wrap:balance}
+h2{font-size:clamp(25px,3.4vw,36px);line-height:1.12;font-weight:800;letter-spacing:-.015em;margin:0 0 22px;max-width:24ch;text-wrap:balance}
+h3{font-size:18px;margin:0 0 4px}
+p{margin:0 0 12px;max-width:66ch}
+.lead{font-size:18px;max-width:58ch;margin-bottom:26px}
+a{color:inherit;text-underline-offset:3px}
+button{font:700 16px Manrope,system-ui,sans-serif;min-height:44px;padding:8px 18px;border:2px solid var(--on);background:transparent;color:var(--on);border-radius:4px;cursor:pointer}
+button[aria-pressed=true]{background:var(--on);color:var(--slab)}
+:focus-visible{outline:3px solid #2b6cff;outline-offset:2px}
+.hero{background:var(--slab);color:var(--on)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:4px solid var(--on)}
+ol li{padding:14px 14px 4px 0;position:relative}
+ol li::before{content:"";position:absolute;top:-11px;left:0;width:18px;height:18px;border-radius:50%;background:var(--slab);border:4px solid var(--on)}
+ol li.win::before{background:var(--on)}
+ol b{display:block;font-size:17px;margin-bottom:4px}
+ol span{font-size:15px;line-height:1.45;display:block}
+.win span{font-weight:700}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,72px)}
+.deep{background:var(--deep);color:var(--ondeep)}
+.deep h2{max-width:28ch}
+dl{margin:0}dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) minmax(0,1.6fr);gap:20px;padding:14px 0;border-top:1px solid #4a545d}
+dt{font-weight:700}dd{margin:0}
+dl .head{border:0;font-weight:700;font-size:18px;padding-top:0}
+dl dd:last-child{color:var(--slab)}
+.parts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.parts p{font-size:15px;margin:0 0 8px}
+code{font:500 14px ui-monospace,Consolas,monospace;overflow-wrap:anywhere;color:var(--mute)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td,th{text-align:left;padding:13px 14px 13px 0;border-top:1px solid var(--line);vertical-align:top}
+th{border:0;color:var(--mute);font-weight:500;font-size:14px}
+.n{text-align:right;white-space:nowrap;padding-right:0;font-weight:700}
+tfoot td{border-top:3px solid var(--ink);font-weight:800;font-size:22px}
+.note{color:var(--mute);font-size:14px;margin-top:14px}
+ul{margin:0;padding-left:20px}li{margin-bottom:9px}ol li{margin:0}
+.ask{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.ask li{background:light-dark(#f0f1ef,#1b2127);padding:13px 16px;border-radius:4px;font-weight:500}
+@media(max-width:860px){ol{grid-template-columns:1fr;border-top:0;border-left:4px solid var(--on);margin-left:9px}ol li{padding:0 0 18px 24px}ol li::before{left:-11px;top:4px}.parts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.two,.parts{grid-template-columns:minmax(0,1fr)}dl div{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 16px}dl dt{grid-column:1/-1}.head dt{display:none}.why{display:none}}
+</style></head><body>
+<header class="band hero"><div class="in">
+<h1>Агент, который ищет, где выгоднее купить</h1>
+<p class="lead">Ему пишут обычную просьбу. Он сам открывает магазины Казахстана, читает отзывы, отбрасывает плохое и объясняет выбор. Ниже три настоящих поиска, выберите любой.</p>
+<div class="tabs" id="tabs"></div>
+<ol id="steps" aria-live="polite"></ol>
+</div></header>
+
+<main>
+<section class="band"><div class="in two">
+<div><h2>Но ведь это тоже чат?</h2></div>
+<div><p>Да, разговор идёт в том же окне. Чат здесь только способ поставить задачу, а агентом его делает работа между вопросом и ответом.</p>
+<p>Удобно сравнить с сотрудником. Чат похож на знающего человека, которому задали вопрос по телефону. Агент похож на того же человека, но с компьютером, инструкцией и рабочим журналом.</p></div>
+</div></section>
+
+<section class="band deep"><div class="in">
+<h2>Чем агент отличается от обычного чата</h2>
+<dl>
+<div class="head"><dt></dt><dd>Обычный чат</dd><dd>Этот агент</dd></div>
+<div><dt>Откуда цены</dt><dd>Из памяти или поисковой выдачи, могут быть старыми</dd><dd>Со страниц магазинов в день запроса</dd></div>
+<div><dt>Кто решает, что делать дальше</dt><dd>Вы, вопрос за вопросом</dd><dd>Он сам, по инструкции</dd></div>
+<div><dt>Что остаётся после</dt><dd>Переписка</dd><dd>Журнал цен, требования и отчёты в файлах</dd></div>
+<div><dt>Что с ошибкой</dt><dd>Поправили и забыли</dd><dd>Записал новое правило и дальше работает по нему</dd></div>
+<div><dt>Следующая покупка</dt><dd>Объяснять всё заново</dd><dd>Достаточно написать «найди мышь»</dd></div>
+</dl></div></section>
+
+<section class="band"><div class="in">
+<h2>Внутри нет программного кода, только четыре части</h2>
+<div class="parts">
+<div><h3>Мозг</h3><p>Модель Claude. Понимает просьбу, сравнивает и решает.</p></div>
+<div><h3>Руки</h3><p>Браузер. Открывает каталоги, карточки товаров и отзывы.</p></div>
+<div><h3>Инструкция</h3><p>Шаги поиска, особенности восьми магазинов и запреты.</p><code>CLAUDE.md, SKILL.md</code></div>
+<div><h3>Память</h3><p>Для кого покупаем, какие цены видели, что советовали.</p><code>requests, data, reports</code></div>
+</div></div></section>
+
+<section class="band" style="padding-top:0"><div class="in">
+<h2>Что он собрал: место для учёбы и CS2</h2>
+<table><thead><tr><th>Товар</th><th class="why">Почему он</th><th class="n">Цена</th></tr></thead><tbody id="kit"></tbody>
+<tfoot><tr><td>Весь комплект</td><td class="why"></td><td class="n">546 760 ₸</td></tr></tfoot></table>
+<p class="note">Цены на 29 декабря 2026 года, Караганда. Компьютер на 2 390 ₸ дороже заданного бюджета, Windows в сумму не входит.</p>
+</div></section>
+
+<section class="band hero"><div class="in two">
+<div><h2>Он ошибся, и это стало правилом</h2></div>
+<div><p>Первым он посоветовал монитор Aceline, не прочитав отзывы. При следующей проверке нашёл в них жалобы на писк и желтизну, сам об этом сказал и заменил выбор.</p>
+<p><b>В инструкции появилась строка: «Без прочитанных отзывов товар не рекомендуй».</b> Поэтому потом отпали компьютер, где покупателю прислали не ту видеокарту, и адаптер с обрывами связи.</p></div>
+</div></section>
+
+<section class="band"><div class="in two">
+<div><h2>Как им пользоваться</h2>
+<p>Открыть папку агента в Claude Code и написать своими словами:</p>
+<ul class="ask"><li>Найди наушники для игр до 25 000 ₸</li><li>Перепроверь цены на монитор, подешевело?</li><li>Где дешевле стиральная машина на 7 кг?</li></ul></div>
+<div><h2>Чего он не делает</h2>
+<ul><li>Не покупает, не входит в аккаунты и не вводит личные данные. Решение и оплата за человеком.</li>
+<li>Не запускается сам: сейчас поиск начинается с сообщения. Проверку цен по расписанию можно добавить.</li>
+<li>Не видит всего рынка: на Kaspi он смотрит часть карточек, а сайты иногда загружаются не полностью. Об этом он пишет в отчёте.</li>
+<li>Может ошибаться, поэтому цену и гарантию стоит проверить перед оплатой.</li></ul></div>
+</div></section>
+</main>
+<script>{
+const names=['Задача','Ищет','Отбрасывает','Проверяет','Выбирает','Запоминает'];
+const runs={
+'Монитор':['Монитор подростку для учёбы и CS2','Каталоги шести магазинов: DNS, Технодом, Белый Ветер, Kaspi, Mechta, Sulpak','Уценённый Acer за 41 990 ₸: он побывал в задымлении','Отзывы на Aceline: писк, желтизна, автоподсветка мешает в играх','ARG M24R200, 200 Гц, 46 990 ₸','Не советовать товар без прочитанных отзывов'],
+'Компьютер':['Системный блок за 300–450 тысяч ₸','Те же шесть магазинов. В сетях за эти деньги почти ничего нет','Сборку за 449 987 ₸: покупателю прислали не ту видеокарту','41 отзыв на модель: в CS2 200–300 кадров, но нет Wi-Fi и Windows','ARDOR NEO M171, гарантия 3 года, 452 390 ₸','У готовых компьютеров проверять Wi-Fi, Windows и память'],
+'Wi-Fi':['Подключить этот компьютер к интернету без кабеля','24 адаптера в наличии в DNS','USB-адаптер за 7 180 ₸: жалобы на обрывы и задержку до 800 мс','Скорость по отзывам, гарантию 3 года и цены с августа','Карта TP-Link TX20E, 14 530 ₸','Интернет дома по Wi-Fi: записал в требования']};
+const tabs=document.getElementById('tabs'),steps=document.getElementById('steps');
+const show=k=>{steps.innerHTML=runs[k].map((t,i)=>`<li class="${i==4?'win':''}"><b>${names[i]}</b><span>${t}</span></li>`).join('');
+for(const b of tabs.children)b.setAttribute('aria-pressed',b.textContent==k)};
+tabs.innerHTML=Object.keys(runs).map((k,i)=>`<button id="run${i}" type="button">${k}</button>`).join('');
+tabs.onclick=e=>{const b=e.target.closest('button');if(b)show(b.textContent)};
+show('Монитор');
+const D='https://www.dns-shop.kz/product/';
+const kit=[['Компьютер ARDOR GAMING NEO M171',D+'28c0bd16f7d1d9cb/pk-ardor-gaming-neo-m171/','DNS, гарантия 3 года','452 390'],
+['Монитор ARG M24R200','https://www.sulpak.kz/g/monitoriy-arg-m24r200/karagandy','Sulpak, 200 Гц, есть в 8 магазинах города','46 990'],
+['Клавиатура ARDOR GAMING Blade V2',D+'7725fa63adefddf4/klaviatura-provodnaa-ardor-gaming-blade-v2-cvet-cernyj/','DNS, русские буквы, гарантия 2 года','23 490'],
+['Карта Wi-Fi TP-Link Archer TX20E',D+'b48c9330b8d9ed20/wi-fi-adapter-bluetooth-tp-link-archer-tx20e/','DNS, связь стабильнее, чем у USB-адаптера','14 530'],
+['Мышь Logitech G102',D+'ab1e20f6f39aed20/mys-provodnaa-logitech-g102-lightsync-910-005808-cernyj/','DNS, на Kaspi жалуются на подделки','9 360']];
+document.getElementById('kit').innerHTML=kit.map(r=>`<tr><td><a href="${r[1]}">${r[0]}</a></td><td class="why">${r[2]}</td><td class="n">${r[3]} ₸</td></tr>`).join('');
+}</script></body></html>
