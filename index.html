@@ -1,84 +1,182 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8">
-<title>Где выгоднее купить</title>
-<meta name="claude:search" content="Страница на русском для поиска товара по магазинам Казахстана. Человек пишет, что ищет, и открывает готовый поиск в Kaspi, DNS, Sulpak, Mechta и других магазинах. Ниже советы, как проверить цену, и готовый текст запроса для ИИ-помощника. Белый фон, жёлтый верх с большой строкой поиска.">
-<meta name="description" content="Напишите товар и откройте поиск сразу в магазинах Казахстана. Бесплатно и без регистрации.">
+<title>Наш агент нашёл компьютер</title>
+<meta name="claude:search" content="Страница на русском о том, как ИИ-агент нашёл игровой компьютер в магазинах Казахстана. Показаны выбор, цена, характеристики, шаги поиска, сравнение с другими вариантами, весь комплект и ограничения. Есть PDF на две страницы для печати. Жёлтый верх с рисунком компьютера.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#101418);--ink:light-dark(#101418,#f3f4f2);--mute:light-dark(#55606a,#a9b2ba);--soft:light-dark(#f0f1ef,#1b2127);--slab:#ffd84a;--on:#101418}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101418);--ink:light-dark(#101418,#f3f4f2);--mute:light-dark(#55606a,#a9b2ba);--line:light-dark(#d5d9dc,#343c44);--slab:#ffd84a;--on:#101418;--deep:light-dark(#101418,#1b2127);--ondeep:#f3f4f2}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
-.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}
-.in{max-width:1080px;margin:auto}
-h1{font-size:clamp(34px,6vw,52px);line-height:1.05;font-weight:800;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
-h2{font-size:clamp(24px,3.2vw,34px);line-height:1.12;font-weight:800;letter-spacing:-.015em;margin:0 0 16px}
-p{margin:0 0 14px;max-width:64ch}
-.hero{background:var(--slab);color:var(--on)}
-.hero p{font-size:18px;margin-bottom:22px}
-label{font-weight:700;display:block;margin-bottom:6px}
-input{width:100%;font:500 18px Manrope,system-ui,sans-serif;padding:14px 16px;border:2px solid var(--on);border-radius:4px;background:#fff;color:#101418}
-#q{font-size:clamp(20px,3vw,26px);padding:16px 18px}
-.ex{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-button{font:700 16px Manrope,system-ui,sans-serif;min-height:44px;padding:8px 16px;border:2px solid var(--on);background:transparent;color:var(--on);border-radius:4px;cursor:pointer}
-:focus-visible{outline:3px solid #2b6cff;outline-offset:2px}
-.shops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:24px}
-.shops a{background:var(--on);color:#f3f4f2;text-decoration:none;padding:14px 16px;border-radius:4px;display:block}
-.shops a:hover{background:#2b333b}
-.shops b{display:block;font-size:19px;color:var(--slab)}
-.shops span{font-size:14px;line-height:1.4;display:block}
-ul{margin:0;padding-left:20px}li{margin-bottom:10px}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,64px)}
-#ask{background:var(--soft);padding:16px 18px;border-radius:4px;white-space:pre-wrap;margin:14px 0}
-#copy{background:var(--slab);border-color:var(--slab)}
-.two input{border-color:var(--mute)}
-.note{color:var(--mute);font-size:14px}
+.band{padding:clamp(32px,5vw,68px) max(5vw,16px)}
+.in{max-width:1160px;margin:auto}
+h1{font-size:clamp(32px,5.4vw,52px);line-height:1.05;font-weight:800;letter-spacing:-.02em;margin:0 0 14px;max-width:17ch;text-wrap:balance}
+h2{font-size:clamp(25px,3.4vw,36px);line-height:1.12;font-weight:800;letter-spacing:-.015em;margin:0 0 22px;max-width:24ch;text-wrap:balance}
+h3{font-size:18px;margin:0 0 4px}
+p{margin:0 0 12px;max-width:66ch}
+.lead{font-size:18px;max-width:58ch;margin-bottom:26px}
 a{color:inherit;text-underline-offset:3px}
-@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.shops{grid-template-columns:repeat(2,minmax(0,1fr))}}
+button{font:700 16px Manrope,system-ui,sans-serif;min-height:44px;padding:8px 18px;border:2px solid var(--on);background:transparent;color:var(--on);border-radius:4px;cursor:pointer}
+button[aria-pressed=true]{background:var(--on);color:var(--slab)}
+:focus-visible{outline:3px solid #2b6cff;outline-offset:2px}
+.hero{background:var(--slab);color:var(--on)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:4px solid var(--on)}
+ol li{padding:14px 14px 4px 0;position:relative}
+ol li::before{content:"";position:absolute;top:-11px;left:0;width:18px;height:18px;border-radius:50%;background:var(--slab);border:4px solid var(--on)}
+ol li.win::before{background:var(--on)}
+ol b{display:block;font-size:17px;margin-bottom:4px}
+ol span{font-size:15px;line-height:1.45;display:block}
+.win span{font-weight:700}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,72px)}
+.deep{background:var(--deep);color:var(--ondeep)}
+.deep h2{max-width:28ch}
+dl{margin:0}dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) minmax(0,1.6fr);gap:20px;padding:14px 0;border-top:1px solid #4a545d}
+dt{font-weight:700}dd{margin:0}
+dl .head{border:0;font-weight:700;font-size:18px;padding-top:0}
+dl dd:last-child{color:var(--slab)}
+.parts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.parts p{font-size:15px;margin:0 0 8px}
+code{font:500 14px ui-monospace,Consolas,monospace;overflow-wrap:anywhere;color:var(--mute)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td,th{text-align:left;padding:13px 14px 13px 0;border-top:1px solid var(--line);vertical-align:top}
+th{border:0;color:var(--mute);font-weight:500;font-size:14px}
+.n{text-align:right;white-space:nowrap;padding-right:0;font-weight:700}
+tfoot td{border-top:3px solid var(--ink);font-weight:800;font-size:22px}
+.note{color:var(--mute);font-size:14px;margin-top:14px}
+ul{margin:0;padding-left:20px}li{margin-bottom:9px}ol li{margin:0}
+.ask{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.ask li{background:light-dark(#f0f1ef,#1b2127);padding:13px 16px;border-radius:4px;font-weight:500}
+@media(max-width:860px){ol{grid-template-columns:1fr;border-top:0;border-left:4px solid var(--on);margin-left:9px}ol li{padding:0 0 18px 24px}ol li::before{left:-11px;top:4px}.parts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.two,.parts{grid-template-columns:minmax(0,1fr)}dl div{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 16px}dl dt{grid-column:1/-1}.head dt{display:none}.why{display:none}}
+.get{display:inline-block;background:#ffd84a;color:#101418;font-weight:800;padding:12px 22px;border-radius:4px;text-decoration:none}.get+ul{margin-bottom:14px}ul+.ask{margin-top:14px}
+.find{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.find svg{width:100%;max-width:460px;justify-self:center}.find .lead{margin-bottom:18px}
+.price{font-size:clamp(42px,7vw,68px);font-weight:800;letter-spacing:-.03em;line-height:1;margin-bottom:10px;white-space:nowrap}
+.spec{font-weight:700}.acts{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin:20px 0 0}
+.pdf{background:var(--on);color:var(--slab);font-weight:800;padding:13px 22px;border-radius:4px;text-decoration:none}
+.bar{margin-bottom:18px}.bar div{display:flex;justify-content:space-between;gap:14px}.bar b:last-child{white-space:nowrap}
+.bar i{display:block;height:20px;background:light-dark(#cfd4d8,#46515b);margin:5px 0}.bar.w i{background:var(--slab);border:2px solid var(--ink)}.bar span{font-size:15px;color:var(--mute)}
+@media(max-width:640px){.find{grid-template-columns:minmax(0,1fr)}.find svg{max-width:280px;order:-1}}
 </style></head><body>
 <header class="band hero"><div class="in">
-<h1>Где выгоднее купить</h1>
-<p>Напишите товар и откройте любой магазин: поиск там уже будет заполнен.</p>
-<label for="q">Что ищете?</label>
-<input id="q" type="search" enterkeyhint="search" autocomplete="off" maxlength="120" value="мягкая гиря 12 кг">
-<div class="ex" id="ex"></div>
-<nav class="shops" id="shops" aria-label="Магазины"></nav>
-</div></header>
-<main class="band"><div class="in two">
-<section><h2>Как не переплатить</h2><ul>
-<li><b>Сравнивайте с доставкой.</b> Тяжёлый товар из Китая часто выходит дороже, чем в местном магазине.</li>
-<li><b>Начните с плохих отзывов.</b> В них видно подмену, брак и неверный вес.</li>
-<li><b>Не верьте зачёркнутой цене.</b> Скидка настоящая, если в других магазинах дороже.</li>
-<li><b>Спросите причину уценки.</b> Вскрытая коробка не страшна, а после ремонта или залития лучше не брать.</li>
-<li><b>Проверьте гарантию и продавца.</b> На Kaspi, Satu и OLX у одного товара бывают разные продавцы.</li></ul></section>
-<section><h2>Пусть сравнит ИИ</h2>
-<p>Скопируйте запрос в ИИ-чат, который умеет искать в интернете.</p>
-<label for="b">Бюджет, если есть</label>
-<input id="b" type="text" inputmode="numeric" autocomplete="off" maxlength="30" placeholder="например, 20 000 ₸">
-<div id="ask"></div>
-<button id="copy" type="button">Скопировать запрос</button>
-<p class="note" style="margin-top:16px">Есть Claude Code на компьютере? <a href="https://github.com/zydexzz/deal-agent#readme">Готовые правила поиска</a> помогут ему проверить магазины и отзывы.</p></section>
+<div class="find"><div>
+<h1>Наш агент нашёл компьютер</h1>
+<p class="lead">ARDOR GAMING NEO M171 для учёбы, CS2 и других игр. Агент сам обошёл магазины, прочитал отзывы и объяснил выбор.</p>
+<p class="price">452 390 ₸</p>
+<p>DNS, Караганда, 29 декабря 2026 года. Гарантия 3 года.</p>
+<p class="spec">Core i5-12400F, RTX 3050 8 ГБ, память 16 ГБ, SSD 1 ТБ</p>
+<p class="acts"><a class="pdf" href="agent-computer.pdf" target="_blank" rel="noopener">Открыть PDF для печати</a><a href="https://www.dns-shop.kz/product/28c0bd16f7d1d9cb/pk-ardor-gaming-neo-m171/" target="_blank" rel="noopener">Компьютер в DNS</a></p>
+</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 330" role="img" aria-label="Рисунок игрового компьютера с тремя вентиляторами и видеокартой">
+<ellipse cx="185" cy="312" rx="165" ry="13" fill="#d9ad14"/>
+<path d="M270 28l58 20v244l-58 16z" fill="#0a0d10"/>
+<g fill="#232b32"><path d="M282 62l34 10v9l-34-10zM282 84l34 10v9l-34-10zM282 106l34 10v9l-34-10zM282 128l34 10v9l-34-10zM282 150l34 10v9l-34-10zM282 172l34 10v9l-34-10zM282 194l34 10v9l-34-10zM282 216l34 10v9l-34-10z"/></g>
+<rect x="30" y="28" width="240" height="280" rx="7" fill="#14191e"/>
+<rect x="42" y="40" width="216" height="200" rx="4" fill="#26313a"/>
+<path d="M42 240V44a4 4 0 014-4h92L58 240z" fill="#2f3c47"/>
+<rect x="104" y="54" width="104" height="122" rx="3" fill="#1a2228"/>
+<rect x="176" y="62" width="6" height="58" fill="#8fd3ff"/><rect x="188" y="62" width="6" height="58" fill="#8fd3ff"/>
+<circle cx="140" cy="90" r="27" fill="#0f1418" stroke="#ffd84a" stroke-width="4"/>
+<g fill="#55646f"><path id="f" d="M140 90c-3-10 1-19 9-21 4 8 0 16-9 21z"/><use href="#f" transform="rotate(72 140 90)"/><use href="#f" transform="rotate(144 140 90)"/><use href="#f" transform="rotate(216 140 90)"/><use href="#f" transform="rotate(288 140 90)"/></g>
+<circle cx="140" cy="90" r="6" fill="#ffd84a"/>
+<rect x="62" y="152" width="152" height="46" rx="5" fill="#0c1013"/><rect x="62" y="152" width="152" height="5" fill="#ff5c8a"/>
+<g fill="none" stroke="#6b7a86" stroke-width="3"><circle cx="100" cy="178" r="14"/><circle cx="172" cy="178" r="14"/><path d="M100 167v22M89 178h22M172 167v22M161 178h22"/></g>
+<g fill="#10161a" stroke="#ff5c8a" stroke-width="4"><circle cx="234" cy="74" r="18"/><circle cx="234" cy="126" r="18"/><circle cx="234" cy="222" r="0"/></g>
+<g stroke="#6b7a86" stroke-width="3"><path d="M234 62v24M222 74h24M234 114v24M222 126h24"/></g>
+<rect x="42" y="250" width="216" height="46" rx="3" fill="#0f1418"/>
+<g fill="#33404a"><circle cx="62" cy="273" r="4"/><circle cx="78" cy="273" r="4"/><circle cx="94" cy="273" r="4"/><circle cx="110" cy="273" r="4"/><circle cx="126" cy="273" r="4"/><circle cx="142" cy="273" r="4"/></g>
+<circle cx="238" cy="273" r="6" fill="#ffd84a"/>
+<rect x="44" y="306" width="34" height="8" rx="2" fill="#0a0d10"/><rect x="222" y="306" width="34" height="8" rx="2" fill="#0a0d10"/>
+</svg>
 </div>
-<div class="in"><p class="note" style="margin-top:36px">Страница бесплатная, без регистрации. Она не хранит ваши запросы и ничего не продаёт: покупка идёт на сайте магазина. С магазинами не связана.</p></div></main>
+</div></header>
+
+<main>
+<section class="band"><div class="in">
+<h2>С чем он сравнивал</h2>
+<div id="bars"></div>
+<p class="note">Компьютер на 2 390 ₸ дороже заданного бюджета. В нём нет Wi-Fi и Windows, а в отзывах жалуются на простой блок питания и шум. Цена не самая низкая: с августа она менялась от 372 750 до 508 390 ₸.</p>
+</div></section>
+<section class="band hero"><div class="in">
+<h2>Как он искал</h2>
+<div class="tabs" id="tabs"></div>
+<ol id="steps" aria-live="polite"></ol>
+</div></section>
+<section class="band"><div class="in two">
+<div><h2>Но ведь это тоже чат?</h2></div>
+<div><p>Да, разговор идёт в том же окне. Чат здесь только способ поставить задачу, а агентом его делает работа между вопросом и ответом.</p>
+<p>Удобно сравнить с сотрудником. Чат похож на знающего человека, которому задали вопрос по телефону. Агент похож на того же человека, но с компьютером, инструкцией и рабочим журналом.</p></div>
+</div></section>
+
+<section class="band deep"><div class="in">
+<h2>Чем агент отличается от обычного чата</h2>
+<dl>
+<div class="head"><dt></dt><dd>Обычный чат</dd><dd>Этот агент</dd></div>
+<div><dt>Откуда цены</dt><dd>Из памяти или поисковой выдачи, могут быть старыми</dd><dd>Со страниц магазинов в день запроса</dd></div>
+<div><dt>Кто решает, что делать дальше</dt><dd>Вы, вопрос за вопросом</dd><dd>Он сам, по инструкции</dd></div>
+<div><dt>Что остаётся после</dt><dd>Переписка</dd><dd>Журнал цен, требования и отчёты в файлах</dd></div>
+<div><dt>Что с ошибкой</dt><dd>Поправили и забыли</dd><dd>Записал новое правило и дальше работает по нему</dd></div>
+<div><dt>Следующая покупка</dt><dd>Объяснять всё заново</dd><dd>Достаточно написать «найди мышь»</dd></div>
+</dl></div></section>
+
+<section class="band"><div class="in">
+<h2>Внутри нет программного кода, только четыре части</h2>
+<div class="parts">
+<div><h3>Мозг</h3><p>Модель Claude. Понимает просьбу, сравнивает и решает.</p></div>
+<div><h3>Руки</h3><p>Браузер. Открывает каталоги, карточки товаров и отзывы.</p></div>
+<div><h3>Инструкция</h3><p>Шаги поиска, особенности восьми магазинов и запреты.</p><code>CLAUDE.md, SKILL.md</code></div>
+<div><h3>Память</h3><p>Для кого покупаем, какие цены видели, что советовали.</p><code>requests, data, reports</code></div>
+</div></div></section>
+
+<section class="band" style="padding-top:0"><div class="in">
+<h2>Что он собрал: место для учёбы и CS2</h2>
+<table><thead><tr><th>Товар</th><th class="why">Почему он</th><th class="n">Цена</th></tr></thead><tbody id="kit"></tbody>
+<tfoot><tr><td>Весь комплект</td><td class="why"></td><td class="n">546 760 ₸</td></tr></tfoot></table>
+<p class="note">Цены на 29 декабря 2026 года, Караганда. Windows в сумму не входит.</p>
+</div></section>
+
+<section class="band hero"><div class="in two">
+<div><h2>Он ошибся, и это стало правилом</h2></div>
+<div><p>Первым он посоветовал монитор Aceline, не прочитав отзывы. При следующей проверке нашёл в них жалобы на писк и желтизну, сам об этом сказал и заменил выбор.</p>
+<p><b>В инструкции появилась строка: «Без прочитанных отзывов товар не рекомендуй».</b> Поэтому потом отпали компьютер, где покупателю прислали не ту видеокарту, и адаптер с обрывами связи.</p></div>
+</div></section>
+
+<section class="band"><div class="in two">
+<div><h2>Как им пользоваться</h2>
+<p><a class="get" href="https://github.com/zydexzz/deal-agent/archive/refs/heads/main.zip">Скачать агента</a></p>
+<ul><li>Распакуйте архив.</li><li>В <a href="https://claude.com/download">приложении Claude</a> откройте вкладку Code и выберите папку <code>deal-agent-main</code>. Нужен свой аккаунт с доступом к Claude Code.</li><li>Напишите просьбу своими словами, агент спросит город:</li></ul>
+<ul class="ask"><li>Найди наушники для игр до 25 000 ₸</li><li>Перепроверь цены на монитор, подешевело?</li><li>Где дешевле стиральная машина на 7 кг?</li></ul></div>
+<div><h2>Чего он не делает</h2>
+<ul><li>Не покупает, не входит в аккаунты и не вводит личные данные. Решение и оплата за человеком.</li>
+<li>Не запускается сам: сейчас поиск начинается с сообщения. Проверку цен по расписанию можно добавить.</li>
+<li>Не видит всего рынка: на Kaspi он смотрит часть карточек, а сайты иногда загружаются не полностью. Об этом он пишет в отчёте.</li>
+<li>Может ошибаться, поэтому цену и гарантию стоит проверить перед оплатой.</li></ul></div>
+</div></section>
+</main>
 <script>{
-const e=encodeURIComponent,$=i=>document.getElementById(i);
-const shops=[['Kaspi','много продавцов и отзывов',q=>'https://kaspi.kz/shop/search/?text='+e(q)],
-['DNS','техника, есть история цены',q=>'https://www.dns-shop.kz/search/?q='+e(q)],
-['Sulpak','техника для дома',q=>'https://www.sulpak.kz/Search?query='+e(q)],
-['Mechta','техника, витринные образцы',q=>'https://www.mechta.kz/search/?q='+e(q)],
-['Технодом','техника, бонусы',q=>'https://www.technodom.kz/search?r46_search_query='+e(q)+'&r46_input_query='+e(q)],
-['Белый Ветер','компьютеры, уценка',q=>'https://shop.kz/search/?q='+e(q)],
-['Alser','техника и электроника',q=>'https://alser.kz/search?q='+e(q)],
-['Satu','разные продавцы',q=>'https://satu.kz/search?search_term='+e(q)],
-['OLX','новое и б/у от людей',q=>'https://www.olx.kz/list/q-'+e(q.replace(/[\/\s]+/g,'-'))+'/']];
-$('shops').innerHTML=shops.map(s=>`<a target="_blank" rel="noopener noreferrer"><b>${s[0]}</b><span>${s[1]}</span></a>`).join('');
-$('ex').innerHTML=['наушники для игр','стиральная машина 7 кг','робот-пылесос'].map(t=>`<button type="button">${t}</button>`).join('');
-const draw=()=>{const q=$('q').value.trim(),b=$('b').value.trim();
-[...$('shops').children].forEach((a,i)=>{if(q){a.href=shops[i][2](q);a.style.opacity=1}else{a.removeAttribute('href');a.style.opacity=.45}});
-$('ask').textContent=`Найди, где в Казахстане выгоднее купить: ${q||'(напишите товар выше)'}.${b?' Бюджет: '+b+'.':''} Сравни цены с доставкой в мой город, прочитай плохие отзывы, проверь гарантию. Дай один лучший вариант со ссылкой и объясни, почему не дешевле. Чего не смог проверить, так и напиши.`};
-$('q').oninput=$('b').oninput=draw;
-$('q').onkeydown=k=>{if(k.key=='Enter'&&$('q').value.trim())$('shops').firstChild.focus()};
-$('ex').onclick=k=>{const b=k.target.closest('button');if(b){$('q').value=b.textContent;draw()}};
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('ask').textContent);$('copy').textContent='Скопировано'}catch{getSelection().selectAllChildren($('ask'));$('copy').textContent='Выделено, скопируйте вручную'}setTimeout(()=>$('copy').textContent='Скопировать запрос',2500)};
-draw();
+const names=['Задача','Ищет','Отбрасывает','Проверяет','Выбирает','Запоминает'];
+const runs={
+'Монитор':['Монитор подростку для учёбы и CS2','Каталоги шести магазинов: DNS, Технодом, Белый Ветер, Kaspi, Mechta, Sulpak','Уценённый Acer за 41 990 ₸: он побывал в задымлении','Отзывы на Aceline: писк, желтизна, автоподсветка мешает в играх','ARG M24R200, 200 Гц, 46 990 ₸','Не советовать товар без прочитанных отзывов'],
+'Компьютер':['Системный блок за 300–450 тысяч ₸','Те же шесть магазинов. В сетях за эти деньги почти ничего нет','Сборку за 449 987 ₸: покупателю прислали не ту видеокарту','41 отзыв на модель: в CS2 200–300 кадров, но нет Wi-Fi и Windows','ARDOR NEO M171, гарантия 3 года, 452 390 ₸','У готовых компьютеров проверять Wi-Fi, Windows и память'],
+'Wi-Fi':['Подключить этот компьютер к интернету без кабеля','24 адаптера в наличии в DNS','USB-адаптер за 7 180 ₸: жалобы на обрывы и задержку до 800 мс','Скорость по отзывам, гарантию 3 года и цены с августа','Карта TP-Link TX20E, 14 530 ₸','Интернет дома по Wi-Fi: записал в требования']};
+const tabs=document.getElementById('tabs'),steps=document.getElementById('steps');
+const show=k=>{steps.innerHTML=runs[k].map((t,i)=>`<li class="${i==4?'win':''}"><b>${names[i]}</b><span>${t}</span></li>`).join('');
+for(const b of tabs.children)b.setAttribute('aria-pressed',b.textContent==k)};
+tabs.innerHTML=Object.keys(runs).map((k,i)=>`<button id="run${i}" type="button">${k}</button>`).join('');
+tabs.onclick=e=>{const b=e.target.closest('button');if(b)show(b.textContent)};
+show('Компьютер');
+const cmp=[['Empire, GTX 1660 Super, Kaspi',313572,'Самый дешёвый разумный. Видеокарта слабее, гарантия не указана'],
+['PIXEL, RTX 3060 12 ГБ, Kaspi',383988,'Видеокарта мощнее, но процессор старше, гарантия не указана'],
+['ARG Game Y03, RTX 3050, Sulpak',399990,'Похожий и сразу с Windows, но в Караганде его не было в наличии'],
+['Empire, RTX 3060 Ti, Kaspi',449987,'Не брать: в отзывах пишут о подмене видеокарты и выключениях в играх'],
+['ARDOR NEO M171, RTX 3050, DNS',452390,'Выбор агента: гарантия 3 года, есть в наличии, 34 из 41 отзыва на пятёрку']];
+document.getElementById('bars').innerHTML=cmp.map((r,i)=>`<div class="bar${i==4?' w':''}"><div><b>${r[0]}</b><b>${r[1].toLocaleString('ru-RU')} ₸</b></div><i style="width:${r[1]/4523.9}%"></i><span>${r[2]}</span></div>`).join('');
+const D='https://www.dns-shop.kz/product/';
+const kit=[['Компьютер ARDOR GAMING NEO M171',D+'28c0bd16f7d1d9cb/pk-ardor-gaming-neo-m171/','DNS, гарантия 3 года','452 390'],
+['Монитор ARG M24R200','https://www.sulpak.kz/g/monitoriy-arg-m24r200/karagandy','Sulpak, 200 Гц, есть в 8 магазинах города','46 990'],
+['Клавиатура ARDOR GAMING Blade V2',D+'7725fa63adefddf4/klaviatura-provodnaa-ardor-gaming-blade-v2-cvet-cernyj/','DNS, русские буквы, гарантия 2 года','23 490'],
+['Карта Wi-Fi TP-Link Archer TX20E',D+'b48c9330b8d9ed20/wi-fi-adapter-bluetooth-tp-link-archer-tx20e/','DNS, связь стабильнее, чем у USB-адаптера','14 530'],
+['Мышь Logitech G102',D+'ab1e20f6f39aed20/mys-provodnaa-logitech-g102-lightsync-910-005808-cernyj/','DNS, на Kaspi жалуются на подделки','9 360']];
+document.getElementById('kit').innerHTML=kit.map(r=>`<tr><td><a href="${r[1]}">${r[0]}</a></td><td class="why">${r[2]}</td><td class="n">${r[3]} ₸</td></tr>`).join('');
 }</script></body></html>
